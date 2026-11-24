@@ -134,8 +134,8 @@
             </div>
 
             <div class="form-group" style="margin-bottom: 0;">
-              <label class="form-label" for="respEmail">Correo Electrónico <small style="color: var(--color-sage-dark); font-weight: 500;">(Opcional - para recibir tu Pase QR y datos por mail)</small></label>
-              <input type="email" id="respEmail" class="form-control" placeholder="Ej: lucas@gmail.com">
+              <label class="form-label" for="respEmail">Correo Electrónico <span class="required">*</span> <small style="color: var(--color-sage-dark); font-weight: 600;">(Obligatorio - para recibir tu Pase QR y confirmación)</small></label>
+              <input type="email" id="respEmail" class="form-control" placeholder="Ej: lucas@gmail.com" required autocomplete="email">
             </div>
           </div>
 
@@ -164,13 +164,20 @@
               <i class="fas fa-calculator" style="color: var(--color-gold);"></i> Resumen de la Tarjeta
             </h3>
 
+            <!-- Cartel informativo sobre el valor de la tarjeta y el aumento del 16 de diciembre -->
+            <div id="priceScheduleNotice" class="price-schedule-box" style="background: #FFF8E7; border: 1px solid #F3D18E; border-left: 4px solid #D97706; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.85rem; color: #8C5E14; line-height: 1.45; text-align: left;">
+              <i class="fas fa-info-circle" style="color: #D97706; margin-right: 4px;"></i>
+              <strong>Valor actual de la tarjeta:</strong> $30.000 por persona (hasta el 15 de diciembre).<br>
+              <span style="font-size: 0.8rem; color: #784F0E;">A partir del <strong>16 de diciembre</strong> el valor pasará a <strong>$40.000</strong>. Fecha límite para abonar: <strong>28 de enero</strong>.</span>
+            </div>
+
             <div class="calculation-row">
               <span>Total de personas registradas:</span>
               <strong id="calcTotalGuests">1</strong>
             </div>
 
             <div class="calculation-row">
-              <span>Adultos (<span id="calcAdultsCount">1</span> × $30.000):</span>
+              <span>Adultos (<span id="calcAdultsCount">1</span> × $<span id="calcPerAdultPrice">30.000</span>):</span>
               <strong id="calcAdultsPrice" style="color: var(--color-gold-dark);">$30.000</strong>
             </div>
 

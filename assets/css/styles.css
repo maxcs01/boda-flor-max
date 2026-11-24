@@ -747,6 +747,12 @@ h1, h2, h3, h4 {
   margin-top: 8px;
 }
 
+.ticket-price-schedule-box,
+.price-schedule-box {
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+}
+
 /* Insignia de Fecha Límite de Pago */
 .deadline-badge {
   display: inline-flex;

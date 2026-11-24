@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initPetalsAnimation();
   initCalendarButton();
+  initTicketPriceDisplay();
 });
 
 /**
@@ -172,4 +173,37 @@ function initPetalsAnimation() {
   }
 
   render();
+}
+
+/**
+ * Muestra el valor de la tarjeta y avisos según la fecha actual
+ * ($30.000 hasta el 15 de diciembre de 2026 / $40.000 a partir del 16 de diciembre de 2026)
+ */
+function initTicketPriceDisplay() {
+  const price = (window.WEDDING_CONFIG && typeof window.WEDDING_CONFIG.getTicketPrice === 'function')
+    ? window.WEDDING_CONFIG.getTicketPrice()
+    : ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 30000);
+
+  const isPostIncrease = price >= 40000;
+  const amountEl = document.getElementById('homeTicketAmount');
+  const subEl = document.getElementById('homeTicketSubtitle');
+  const noticeEl = document.getElementById('homePriceNotice');
+
+  if (amountEl) {
+    amountEl.innerText = `$${formatNumber(price)}`;
+  }
+  if (subEl) {
+    subEl.innerHTML = isPostIncrease
+      ? 'por persona <small style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--color-gold-dark); margin-top: 2px;">(a partir del 16 de diciembre)</small>'
+      : 'por persona <small style="display: block; font-size: 0.82rem; font-weight: 500; color: var(--color-gold-dark); margin-top: 2px;">(hasta el 15 de diciembre)</small>';
+  }
+  if (noticeEl) {
+    noticeEl.innerHTML = isPostIncrease
+      ? '<i class="fas fa-check-circle" style="color: #2E7D32; margin-right: 4px;"></i> <strong>Valor vigente:</strong> $40.000 por persona. Fecha límite para abonar: <strong>28 de enero</strong>.'
+      : '<i class="fas fa-info-circle" style="color: #D97706; margin-right: 4px;"></i> <strong>Actualización importante:</strong> A partir del <strong>16 de diciembre</strong>, la tarjeta pasará a <strong>$40.000</strong> por persona.<br><span style="font-size: 0.78rem; color: #784F0E;">Fecha límite para abonar: <strong>28 de enero</strong>.</span>';
+  }
+}
+
+function formatNumber(num) {
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }

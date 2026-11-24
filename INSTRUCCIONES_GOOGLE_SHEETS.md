@@ -1,26 +1,24 @@
 # INSTRUÇÕES DE ATUALIZAÇÃO NO GOOGLE SHEETS
-## Boda Flor & Max — Versão 5.3 (QR Individual por Pessoa + App Validador Exclusivo + E-mail)
+## Boda Flor & Max — Versão 5.4 (E-mail Obrigatório + Tarjeta a $40.000 a partir de 16/12 + QR Individual)
 
 Planilha oficial: 👉 [Abrir Google Sheets](https://docs.google.com/spreadsheets/d/15U2O1gAzXvVkAWobayX6wO_MYeyNyJu3WC-Elx4Xn4U/edit?gid=0#gid=0)
 
 ---
 
-### 📌 Novidades da Versão 5.3:
-1. **QR Individual por Pessoa (Titular e Cada Acompanhante `↳`)**:
-   - Agora **cada pessoa confirmada** (o titular e cada acompanhante) recebe seu próprio código `FM-XXXXXX` na Coluna K, seu link pessoal (`pase.html?id=...`) na Coluna L e registro próprio na Coluna M (`Presencia / Check-in`).
-   - Se uma família ou casal chegar em horários separados, basta o titular tocar no botão **"Enviar QR por WhatsApp"** (na tela de confirmação ou dentro do próprio `pase.html`) para repassar o QR individual do acompanhante!
-   - No **App Validador (`recepcion.html`)**, ao escanear um QR individual, somente aquela pessoa é marcada como `Presente`, exibindo logo abaixo botões de 1 toque caso os outros membros do mesmo grupo também estejam chegando juntos.
-2. **QR Code Exclusivo do App Validador (Câmeras comuns não leem os dados)**:
-   - O QR contém um token criptografado assinado (`BODA-FM|ID|ASSINATURA`). Se uma pessoa qualquer apontar a câmera normal do celular para o QR, nenhum site abre e nenhum nome aparece.
-   - O convidado recebe o **link para abrir e exibir o QR** no e-mail e na mensagem curta do WhatsApp para os noivos (`pase.html?id=...`).
-3. **App Validador Instalável (PWA) com Sessão Única (`recepcion.html`)**:
-   - Acesse `https://bodaflor-max.netlify.app/recepcion.html` no celular de quem ficará na porta e toque em **"Instalar"** (ou *"Adicionar à tela inicial"* no iPhone) para usar como um **aplicativo próprio**.
-   - **PIN padrão da portaria:** `2103` *(alterável em `RECEPTION_PIN` dentro do [`google-apps-script.js`](file:///C:/Users/Windows/.gemini/antigravity/scratch/boda-flor-y-max/google-apps-script.js))*.
-   - **Somente 1 pessoa/aparelho valida por vez**: ao fazer login com o PIN, a sessão fica travada para aquele celular. Caso precise trocar de aparelho, clique em *"Transferir acceso a este celular"* ou use o menu **`💌 Boda Flor & Max > 🔓 Liberar Dispositivo Activo de Portería`** na planilha.
-4. **Check-in Individual e Grupal Automático no Excel / Google Sheets**:
-   - Assim que o recepcionista escaneia o QR pelo App, aparece na tela o **Nome e Sobrenome da pessoa** e o status de todo o grupo, gravando **`Presente - HH:mm hs`** na **Coluna M (`Presencia / Check-in`)** na linha exata daquela pessoa.
-5. **Disparo Automático de E-mail com QRs Individuais**:
-   - E-mail corrigido incluindo a imagem do QR do titular e a lista de links individuais para cada acompanhante (se houver).
+### 📌 Novidades da Versão 5.4:
+1. **E-mail Estritamente Obrigatório**:
+   - O campo de e-mail agora é **obrigatório** tanto no formulário ([`confirmar.html`](file:///C:/Users/Windows/.gemini/antigravity/scratch/boda-flor-y-max/confirmar.html)) quanto no backend Google Sheets ([`google-apps-script.js`](file:///C:/Users/Windows/.gemini/antigravity/scratch/boda-flor-y-max/google-apps-script.js)).
+   - Isso garante que 100% dos convidados recebam o Pase QR oficial e os noivos tenham o canal de comunicação por e-mail registrado na **Coluna C (`Email`)**.
+2. **Atualização do Valor da Tarjeta ($40.000 a partir de 16 de Dezembro)**:
+   - **Até 15 de dezembro de 2026**: a tarjeta permanece em **$30.000** por pessoa (menores de 3 anos grátis).
+   - **A partir de 16 de dezembro de 2026**: a tarjeta passa automaticamente a **$40.000** por pessoa.
+   - O sistema calcula automaticamente o valor exato no formulário conforme a data e exibe avisos informativos claros na capa (`index.html`) e no resumo de pagamento (`confirmar.html`).
+   - A data limite final para efetuar o pagamento segue sendo **28 de janeiro**.
+3. **QR Individual por Pessoa (Titular e Cada Acompanhante `↳`)**:
+   - Cada pessoa confirmada (titular e cada acompanhante) possui código `FM-XXXXXX` na Coluna K, link pessoal (`pase.html?id=...`) na Coluna L e presença independente na Coluna M (`Presencia / Check-in`).
+   - O titular pode enviar o QR individual para cada familiar via botão direto do WhatsApp.
+4. **App Validador Instalável (PWA) com Sessão Única (`recepcion.html`)**:
+   - Protegido por PIN `2103` e trava de 1 único aparelho ativo. Permite check-in individual ou grupal com 1 toque ao escanear o QR.
 
 ---
 

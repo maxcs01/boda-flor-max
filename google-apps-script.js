@@ -1,7 +1,7 @@
 /**
- * GOOGLE APPS SCRIPT - BODA FLOR & MAX (Versión 5.3)
- * QR Individual por Persona (Titular y Acompañantes) + App Validador Exclusivo + E-mail
- * ====================================================================================
+ * GOOGLE APPS SCRIPT - BODA FLOR & MAX (Versión 5.4)
+ * E-mail Obligatorio + Tarjeta a $40.000 (desde 16/12) + QR Individual por Persona + Portería
+ * =========================================================================================
  * Planilla: https://docs.google.com/spreadsheets/d/15U2O1gAzXvVkAWobayX6wO_MYeyNyJu3WC-Elx4Xn4U/edit?gid=0#gid=0
  */
 
@@ -191,6 +191,15 @@ function doPost(e) {
 
     var safeRespName = sanitizeForSheet(respName);
     var cleanEmail = (data.email || "").toString().trim().replace(/\s+/g, "");
+
+    // Validación obligatoria de Correo Electrónico
+    if (!cleanEmail || cleanEmail.indexOf("@") === -1 || cleanEmail.indexOf(".") === -1) {
+      return jsonResponse({
+        status: "error",
+        message: "El correo electrónico es obligatorio para confirmar la asistencia y recibir el Pase QR oficial."
+      });
+    }
+
     var email = sanitizeForSheet(cleanEmail);
     var phone = sanitizeForSheet((data.phone || "").trim());
     var notes = sanitizeForSheet((data.notes || "").trim());
@@ -634,8 +643,8 @@ function doGet(e) {
   return jsonResponse({
     status: "online",
     service: "Boda Flor y Max - Sistema de Confirmación, QR Individual por Persona y Portería",
-    version: "5.3",
-    features: ["strict_duplicate_check", "individual_member_qrs", "signed_app_qr", "single_device_reception", "email_with_qr", "batch_email_sender", "auto_checkin"],
+    version: "5.4",
+    features: ["strict_duplicate_check", "mandatory_email", "scheduled_price_increase", "individual_member_qrs", "signed_app_qr", "single_device_reception", "email_with_qr", "batch_email_sender", "auto_checkin"],
     timestamp: new Date().toISOString()
   });
 }

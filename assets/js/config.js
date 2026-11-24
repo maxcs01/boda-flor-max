@@ -31,7 +31,22 @@ const WEDDING_CONFIG = {
   },
   
   // Datos de la Tarjeta y Pago
-  ticketPricePerPerson: 30000, // $30.000 pesos por persona mayor de 3 años
+  // Precio base: $30.000 hasta el 15 de diciembre de 2026. A partir del 16 de diciembre de 2026: $40.000.
+  ticketPriceBase: 30000,
+  ticketPriceUpdated: 40000,
+  priceIncreaseDateISO: "2026-12-16T00:00:00-03:00",
+  getTicketPrice: function() {
+    try {
+      const cutoff = new Date(this.priceIncreaseDateISO).getTime();
+      const now = new Date().getTime();
+      return (now >= cutoff) ? this.ticketPriceUpdated : this.ticketPriceBase;
+    } catch (e) {
+      return this.ticketPriceBase;
+    }
+  },
+  get ticketPricePerPerson() {
+    return this.getTicketPrice();
+  },
   currencySymbol: "$",
   currencyName: "ARS",
   freeAgeThreshold: 3, // Menores de 3 años no pagan
