@@ -7,7 +7,28 @@ document.addEventListener('DOMContentLoaded', () => {
   initPetalsAnimation();
   initCalendarButton();
   initTicketPriceDisplay();
+  initFloatingRsvpVisibility();
 });
+
+/**
+ * Oculta el botón flotante cuando el usuario ya está en la sección de confirmación
+ */
+function initFloatingRsvpVisibility() {
+  const floatingBtn = document.getElementById('floatingRsvpBtn');
+  const confirmSection = document.getElementById('confirmar');
+  if (!floatingBtn || !confirmSection) return;
+
+  const updateVisibility = () => {
+    const rect = confirmSection.getBoundingClientRect();
+    const inConfirmSection = rect.top < window.innerHeight - 120;
+    floatingBtn.style.opacity = inConfirmSection ? '0' : '1';
+    floatingBtn.style.pointerEvents = inConfirmSection ? 'none' : 'auto';
+  };
+
+  window.addEventListener('scroll', updateVisibility, { passive: true });
+  window.addEventListener('resize', updateVisibility, { passive: true });
+  updateVisibility();
+}
 
 /**
  * Contador Regresivo dinámico para el 21 de Marzo de 2027 a las 15:00 hs

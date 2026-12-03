@@ -38,10 +38,10 @@
   <!-- Favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💍</text></svg>">
 
-  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Montserrat -->
+  <!-- Google Fonts: Antic Didone, Cormorant Garamond, Great Vibes, Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -55,13 +55,13 @@
   <canvas id="petals-canvas"></canvas>
 
   <!-- Botón Flotante de Confirmación Rápida -->
-  <div class="floating-rsvp-btn">
-    <a href="confirmar.html" class="btn btn-primary btn-block">
+  <div class="floating-rsvp-btn" id="floatingRsvpBtn">
+    <a href="#confirmar" class="btn btn-primary btn-block">
       <i class="fas fa-calendar-check"></i> Confirmar Asistencia
     </a>
   </div>
 
-  <div class="site-wrapper">
+  <div class="site-wrapper" id="top">
 
     <!-- ==========================================
          HERO SECTION: Portada de la Invitación
@@ -270,40 +270,343 @@
           </div>
         </div>
 
-        <!-- Alias de Transferencia con Copia de 1 Clic -->
-        <div class="alias-box">
-          <div class="alias-details">
-            <span class="alias-label">Alias Bancario</span>
-            <div class="alias-value">bodaflor.max</div>
-          </div>
-          <button type="button" class="btn-copy-alias" onclick="copyAlias('bodaflor.max')">
-            <i class="far fa-copy"></i> Copiar Alias
-          </button>
-        </div>
-
         <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-bottom: 18px;">
           Podes transferir desde cualquier banco o billetera virtual (Mercado Pago, BNA+, Ualá, etc.).
         </p>
 
-        <!-- Botón para ir a confirmar y subir comprobante -->
-        <a href="confirmar.html" class="btn btn-primary btn-block">
-          <i class="fas fa-receipt"></i> Registrar Invitados y Confirmar Asistencia
+        <a href="#confirmar" class="btn btn-primary btn-block">
+          <i class="fas fa-arrow-down"></i> Completar Datos, Transferir y Confirmar
         </a>
       </div>
     </section>
 
     <!-- ==========================================
-         SECCIÓN RÁPIDA: Confirmación Express & WhatsApp
+         SECCIÓN UNIFICADA: Confirmación y Transferencia
          ========================================== -->
-    <section class="section">
-      <div class="quick-rsvp-card">
-        <i class="far fa-envelope-open" style="font-size: 40px; margin-bottom: 12px; opacity: 0.95;"></i>
-        <h3>¿Venís a festejar?</h3>
-        <p>
-          Por favor confirmanos tu asistencia lo antes posible. Fecha límite para abonar la tarjeta: <strong>28 de enero</strong>.
+    <section class="section" id="confirmar">
+      <div id="rsvpFormContainer">
+
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div class="section-icon">
+            <i class="fas fa-calendar-check"></i>
+          </div>
+          <h2 class="section-title" style="font-family: 'Antic Didone', serif; font-size: 2.1rem; letter-spacing: 0.05em; text-transform: uppercase;">Confirmar Asistencia</h2>
+          <p class="section-subtitle">
+            Completá tus datos, sumá a tus acompañantes, realizá la transferencia y adjuntá el comprobante aquí mismo.
+          </p>
+          <div class="divider-gold"></div>
+          <div class="deadline-badge" style="margin-top: 14px;">
+            <i class="far fa-calendar-alt"></i> Fecha límite para abonar y confirmar: <strong>28 de enero</strong>
+          </div>
+        </div>
+
+        <!-- Política de Invitados Solicitada -->
+        <div class="policy-card">
+          <div class="policy-card-title">
+            <i class="fas fa-heart" style="color: var(--color-gold);"></i> Información Importante
+          </div>
+          <p class="policy-card-text">
+            La invitación es válida exclusivamente para las personas cuyos nombres han sido incluidos por los novios en la lista de invitados.
+          </p>
+          <p class="policy-card-text">
+            Les pedimos que, por cuestiones de organización y capacidad del lugar, no se agreguen acompañantes ni invitados que no hayan sido previamente confirmados por nosotros.
+          </p>
+          <p class="policy-card-text" style="font-weight: 600; margin-bottom: 0;">
+            ¡Gracias por comprender y ayudarnos a cuidar cada detalle de este día tan especial! 🤍
+          </p>
+        </div>
+
+        <!-- Alerta preventivo para no duplicar pagos de parejas/familias -->
+        <div class="couple-alert-card">
+          <i class="fas fa-users" style="font-size: 22px; color: var(--color-gold-dark); margin-top: 2px;"></i>
+          <div>
+            <strong style="color: var(--color-gold-dark); font-size: 0.95rem;">¿Venís en pareja o en familia?</strong>
+            <p style="margin: 4px 0 0; font-size: 0.82rem; color: var(--color-dark); line-height: 1.45;">
+              Para evitar abonar tarjetas dobles, les pedimos que <strong>una sola persona confirme y abone por ambos</strong>. Si tu pareja o familiar ya confirmó por su cuenta, no lo vuelvas a registrar aquí.
+            </p>
+          </div>
+        </div>
+
+        <form id="rsvpForm" novalidate>
+
+          <!-- PASO 1: Datos del Invitado 1 -->
+          <div class="rsvp-step-card">
+            <h3 class="step-title">
+              <span class="step-number">1</span> Tus Datos (Invitado 1)
+            </h3>
+            <p class="step-desc">
+              Al ingresar tus datos de contacto ya quedás registrado como el primer invitado del evento.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label" for="respName">Nombre y Apellido <span class="required">*</span></label>
+              <input type="text" id="respName" class="form-control" placeholder="Ej: Lucas González (Nombre y Apellido completos)" required autocomplete="name">
+              <div id="titularCheckStatus" class="duplicate-checking-spinner">
+                <i class="fas fa-spinner fa-spin"></i> Verificando lista de confirmados...
+              </div>
+              <div id="duplicateAlertTitular" class="duplicate-warning-box" style="display: none;"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="respPhone">Teléfono / WhatsApp <span class="required">*</span></label>
+              <input type="tel" id="respPhone" class="form-control" placeholder="Ej: 341 123 4567" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="respEmail">Correo Electrónico <span class="required">*</span> <small style="color: var(--color-sage-dark); font-weight: 600;">(Obligatorio - para recibir tu Pase QR y confirmación)</small></label>
+              <input type="email" id="respEmail" class="form-control" placeholder="Ej: lucas@gmail.com" required autocomplete="email">
+            </div>
+          </div>
+
+          <!-- PASO 2: Acompañantes Adicionales -->
+          <div class="rsvp-step-card">
+            <h3 class="step-title">
+              <span class="step-number">2</span> Acompañantes Adicionales
+            </h3>
+            <p class="step-desc">
+              Si tu pareja, hijos u otros familiares fueron previamente confirmados por los novios, sumalos aquí:
+            </p>
+
+            <div id="companionsListContainer"></div>
+
+            <button type="button" id="btnAddCompanion" class="btn btn-secondary btn-block" style="margin-top: 14px;">
+              <i class="fas fa-user-plus"></i> + Agregar acompañante
+            </button>
+          </div>
+
+          <!-- Resumen y Cálculo Automático en Tiempo Real -->
+          <div class="calculation-summary-card">
+            <h3 style="font-size: 1.3rem; margin-bottom: 12px; color: var(--color-dark); text-align: center;">
+              <i class="fas fa-calculator" style="color: var(--color-gold);"></i> Resumen de la Tarjeta
+            </h3>
+
+            <div id="priceScheduleNotice" class="price-schedule-box" style="background: #FFF8E7; border: 1px solid #F3D18E; border-left: 4px solid #D97706; border-radius: var(--radius-md); padding: 10px 14px; margin-bottom: 14px; font-size: 0.85rem; color: #8C5E14; line-height: 1.45; text-align: left;">
+              <i class="fas fa-info-circle" style="color: #D97706; margin-right: 4px;"></i>
+              <strong>Valor actual de la tarjeta:</strong> $30.000 por persona (hasta el 15 de diciembre).<br>
+              <span style="font-size: 0.8rem; color: #784F0E;">A partir del <strong>16 de diciembre</strong> el valor pasará a <strong>$40.000</strong>. Fecha límite para abonar: <strong>28 de enero</strong>.</span>
+            </div>
+
+            <div class="calculation-row">
+              <span>Total de personas registradas:</span>
+              <strong id="calcTotalGuests">1</strong>
+            </div>
+
+            <div class="calculation-row">
+              <span>Adultos (<span id="calcAdultsCount">1</span> × $<span id="calcPerAdultPrice">30.000</span>):</span>
+              <strong id="calcAdultsPrice" style="color: var(--color-gold-dark);">$30.000</strong>
+            </div>
+
+            <div class="calculation-row">
+              <span>Menores de 3 años (<span id="calcChildrenCount">0</span> × $0):</span>
+              <strong style="color: var(--color-sage-dark);">Gratis ($0)</strong>
+            </div>
+
+            <div class="calculation-total-row">
+              <div class="calculation-total-label">TOTAL A ABONAR:</div>
+              <div class="calculation-total-value" id="calcTotalAmount">$30.000</div>
+            </div>
+          </div>
+
+          <!-- PASO 3: Datos de Pago y Alias -->
+          <div class="rsvp-step-card">
+            <h3 class="step-title">
+              <span class="step-number">3</span> Realizar Transferencia
+            </h3>
+            <div class="deadline-badge" style="width: 100%; box-sizing: border-box; justify-content: center; margin-bottom: 14px;">
+              <i class="far fa-calendar-check"></i> Fecha límite para realizar el pago: <strong>28 de enero</strong>
+            </div>
+            <p class="step-desc">
+              Transferí el monto total indicado arriba a través del siguiente alias bancario:
+            </p>
+
+            <div class="bank-transfer-box">
+              <div style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-text-muted); font-weight: 700; margin-bottom: 4px;">
+                Alias Bancario
+              </div>
+              <div style="font-family: 'Courier New', monospace; font-size: 1.4rem; font-weight: 700; color: var(--color-gold-dark); margin-bottom: 10px;">
+                bodaflor.max
+              </div>
+
+              <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyAlias('bodaflor.max')">
+                  <i class="far fa-copy"></i> Copiar Alias
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 4: Adjuntar Comprobante de Pago -->
+          <div class="rsvp-step-card">
+            <h3 class="step-title">
+              <span class="step-number">4</span> Enviar Comprobante de Pago
+            </h3>
+            <p class="step-desc">
+              Una vez realizada la transferencia, adjuntá aquí la captura o foto del comprobante para confirmar tu asistencia:
+              <br>
+              <span id="receiptRequiredNotice" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: #9E2A2B; font-weight: 700; font-size: 0.82rem; background: #FFF0F0; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #FFCDD2;">
+                <i class="fas fa-exclamation-circle"></i> Adjuntar el comprobante es obligatorio para confirmar
+              </span>
+            </p>
+
+            <div class="upload-dropzone" id="uploadDropzone">
+              <input type="file" id="receiptFileInput" accept="image/jpeg,image/png,image/webp">
+
+              <div id="uploadPromptContainer">
+                <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                <div class="upload-prompt">Elegí la foto del comprobante o arrastrala acá</div>
+                <div class="upload-subprompt">Formatos admitidos: JPG, PNG, WEBP (Captura de pantalla)</div>
+              </div>
+
+              <div class="receipt-preview-container" id="receiptPreviewContainer">
+                <img id="receiptPreviewImg" class="receipt-preview-img" src="" alt="Comprobante">
+                <button type="button" class="btn-remove-receipt" onclick="removeReceipt()" title="Eliminar foto">
+                  <i class="fas fa-times"></i>
+                </button>
+                <div id="receiptFileName" style="font-size: 0.75rem; color: #FFF; background: rgba(0,0,0,0.7); padding: 4px 8px; text-align: left;"></div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 18px; margin-bottom: 0;">
+              <label class="form-label" for="wishesNotes">Dedicatoria o mensaje para los novios (Opcional)</label>
+              <textarea id="wishesNotes" class="form-control" placeholder="Dejales un mensaje de bendición y cariño a Flor y Max..."></textarea>
+            </div>
+          </div>
+
+          <!-- PASO 5: Selección Obligatoria de Destinatario de WhatsApp -->
+          <div class="rsvp-step-card" style="border: 2px solid #25D366; background: #F8FDF9;">
+            <h3 class="step-title" style="color: #1E7E34; font-size: 1.25rem;">
+              <span class="step-number" style="background: #25D366;">5</span> Enviar Confirmación por WhatsApp
+            </h3>
+            <p class="step-desc" style="margin-bottom: 12px; color: #2E5A36;">
+              Al confirmar se abrirá <strong>automáticamente tu WhatsApp</strong> con el mensaje listo para enviar a:
+            </p>
+
+            <div class="recipient-selection-group">
+              <label class="recipient-radio-card active" id="labelRecipientFlor">
+                <input type="radio" name="whatsappRecipient" value="flor" checked onchange="updateRecipientStyle()">
+                <div class="recipient-info">
+                  <i class="fab fa-whatsapp" style="color: #25D366; font-size: 24px;"></i>
+                  <div>
+                    <strong style="display: block; font-size: 0.95rem;">Flor</strong>
+                    <span style="font-size: 0.75rem; color: #666;">341 340-4899</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="recipient-radio-card" id="labelRecipientMax">
+                <input type="radio" name="whatsappRecipient" value="max" onchange="updateRecipientStyle()">
+                <div class="recipient-info">
+                  <i class="fab fa-whatsapp" style="color: #25D366; font-size: 24px;"></i>
+                  <div>
+                    <strong style="display: block; font-size: 0.95rem;">Max</strong>
+                    <span style="font-size: 0.75rem; color: #666;">341 597-1696</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- BOTÓN FINAL DE CONFIRMACIÓN -->
+          <div style="margin-bottom: 12px;">
+            <div id="finalPricePrompt" style="text-align: center; font-size: 0.95rem; font-weight: 700; color: var(--color-dark); margin-bottom: 12px;">
+              Total a transferir: $30.000 ARS
+            </div>
+
+            <button type="submit" id="btnSubmitRsvp" class="btn btn-block" style="background: #25D366; color: #FFF; padding: 18px 24px; font-size: 1.15rem; font-weight: 700; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4); border: none;">
+              <i class="fab fa-whatsapp" style="font-size: 24px;"></i> Confirmar y Enviar a WhatsApp
+            </button>
+            <p style="text-align: center; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 8px;">
+              Los datos se guardan en la planilla y se envía el mensaje directo a los novios.
+            </p>
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- PANTALLA DE ÉXITO (Se muestra automáticamente al finalizar) -->
+      <div id="rsvpSuccessContainer" class="success-screen">
+        <div class="success-check-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+
+        <h2 style="font-size: 2.2rem; color: var(--color-dark); margin-bottom: 8px;">
+          ¡Asistencia Registrada!
+        </h2>
+
+        <div class="whatsapp-auto-notice">
+          <i class="fab fa-whatsapp" style="font-size: 32px; color: #25D366; margin-bottom: 6px;"></i>
+          <strong>Abriendo WhatsApp automáticamente...</strong>
+          <span style="font-size: 0.85rem; display: block; margin-top: 4px;">
+            Si la aplicación no se abrió sola, tocá el botón verde abajo para enviar tu mensaje de confirmación:
+          </span>
+        </div>
+
+        <a id="btnWhatsAppDirectAction" href="#" target="_blank" class="btn btn-block" style="background: #25D366; color: #FFF; padding: 18px 20px; font-size: 1.15rem; font-weight: 700; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); margin-bottom: 24px; text-decoration: none;">
+          <i class="fab fa-whatsapp" style="font-size: 24px;"></i> Enviar Mensaje a <span id="recipientNameDisplay">los Novios</span>
+        </a>
+
+        <!-- TARJETA DE PASE DIGITAL CON QR CODE PARA LA FIESTA -->
+        <div id="successQrCard" class="qr-pass-card" style="display: none;">
+          <div class="qr-pass-header">
+            <span class="qr-pass-kicker">TU PASE DIGITAL PARA LA FIESTA</span>
+            <h3 class="qr-pass-title">Presentalo en la puerta</h3>
+          </div>
+
+          <div class="qr-pass-body">
+            <div class="qr-canvas-frame">
+              <canvas id="successQrCanvas"></canvas>
+            </div>
+            <div class="qr-pass-code-pill" id="successPassIdBadge">FM-XXXXXX</div>
+            <p class="qr-pass-hint">
+              Al escanear este código en el ingreso, se mostrará tu nombre, apellido y tus acompañantes confirmados.
+            </p>
+
+            <div class="qr-pass-actions">
+              <button type="button" id="btnDownloadPassPng" class="btn btn-primary btn-block">
+                <i class="fas fa-download"></i> Guardar Pase QR (Imagen)
+              </button>
+              <a id="btnOpenPassLink" href="#" target="_blank" class="btn btn-outline-gold btn-block" style="margin-top: 10px;">
+                <i class="fas fa-external-link-alt"></i> Ver Pase Online
+              </a>
+            </div>
+            <div id="successIndividualQrsBox" class="individual-qrs-box" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- Estado del envío por correo electrónico -->
+        <div id="emailStatusBanner" class="email-status-banner" style="display: none;"></div>
+
+        <!-- Tarjeta Resumen de Confirmación -->
+        <div style="background: #FFF; border: 1px solid var(--color-gold-light); border-radius: var(--radius-lg); padding: 24px 20px; text-align: left; margin-bottom: 24px; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--color-border); padding-bottom: 10px; margin-bottom: 12px;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--color-gold-dark);">RESUMEN DE REGISTRO</span>
+            <span style="font-size: 0.75rem; background: var(--color-sage-light); color: var(--color-sage-dark); padding: 4px 10px; border-radius: var(--radius-full); font-weight: 600;">Confirmado</span>
+          </div>
+
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 8px;">Invitados confirmados:</p>
+          <ul id="successGuestsList" style="list-style: none; padding-left: 0; font-size: 0.9rem; margin-bottom: 14px;"></ul>
+
+          <div style="border-top: 1px dashed var(--color-border); padding-top: 10px; display: flex; justify-content: space-between; align-items: baseline;">
+            <span style="font-size: 0.9rem; font-weight: 600;">Total Tarjeta:</span>
+            <span id="successTotalAmount" style="font-size: 1.3rem; font-weight: 700; color: var(--color-gold-dark);">$30.000</span>
+          </div>
+        </div>
+
+        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 10px;">
+          Podés enviar una copia de confirmación directamente a los novios:
         </p>
-        <a href="confirmar.html" class="btn btn-primary btn-block" style="background: #FFF; color: var(--color-sage-dark);">
-          <i class="fas fa-arrow-right"></i> Ir al Formulario de Confirmación
+        <div class="whatsapp-buttons-group" style="margin-bottom: 16px;">
+          <a id="btnWhatsAppSuccessFlor" href="#" target="_blank" class="btn-whatsapp-person">
+            <i class="fab fa-whatsapp"></i> Avisar a Flor
+          </a>
+          <a id="btnWhatsAppSuccessMax" href="#" target="_blank" class="btn-whatsapp-person">
+            <i class="fab fa-whatsapp"></i> Avisar a Max
+          </a>
+        </div>
+
+        <a href="#top" class="btn btn-secondary btn-block">
+          <i class="fas fa-arrow-up"></i> Volver arriba
         </a>
       </div>
     </section>
@@ -321,8 +624,14 @@
 
   </div>
 
+  <!-- Notificación Toast -->
+  <div id="toastNotice" class="toast-notice"></div>
+
   <!-- Scripts -->
+  <script src="assets/js/vendor/qrious.min.js"></script>
   <script src="assets/js/config.js"></script>
+  <script src="assets/js/pass-utils.js"></script>
+  <script src="assets/js/rsvp.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

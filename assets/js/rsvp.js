@@ -577,9 +577,14 @@ function showSuccessScreen(data) {
   const escape = window.PassUtils ? window.PassUtils.escapeHtml : (s) => s;
 
   if (formCard) formCard.style.display = 'none';
-  if (successCard) successCard.style.display = 'block';
-
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (successCard) {
+    successCard.style.display = 'block';
+    successCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  const floatingBtn = document.getElementById('floatingRsvpBtn');
+  if (floatingBtn) {
+    floatingBtn.style.display = 'none';
+  }
 
   const summaryGuestsList = document.getElementById('successGuestsList');
   const unitPrice = data.ticketPrice || ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 30000);
