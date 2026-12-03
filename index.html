@@ -68,9 +68,6 @@
          ========================================== -->
     <header class="hero-section">
       <div class="hero-top" style="margin-bottom: 20px;">
-        <!-- Monograma floral refinado en tamaño principal -->
-        <img src="assets/images/monograma-flor-y-max.jpg" alt="Flor & Max 21/03/2027" class="hero-monogram-img">
-
         <p class="hero-subtitle">¡Nos Casamos!</p>
         <h1 class="hero-title">
           Flor <span>&</span> Max
@@ -407,16 +404,16 @@
             </div>
           </div>
 
-          <!-- PASO 3: Datos de Pago y Alias -->
+          <!-- PASO 3: Transferencia y Comprobante de Pago (Bloque único) -->
           <div class="rsvp-step-card">
             <h3 class="step-title">
-              <span class="step-number">3</span> Realizar Transferencia
+              <span class="step-number">3</span> Transferencia y Comprobante
             </h3>
             <div class="deadline-badge" style="width: 100%; box-sizing: border-box; justify-content: center; margin-bottom: 14px;">
               <i class="far fa-calendar-check"></i> Fecha límite para realizar el pago: <strong>28 de enero</strong>
             </div>
             <p class="step-desc">
-              Transferí el monto total indicado arriba a través del siguiente alias bancario:
+              Transferí el monto total indicado arriba al siguiente alias y adjuntá el comprobante aquí mismo para confirmar tu asistencia:
             </p>
 
             <div class="bank-transfer-box">
@@ -433,49 +430,43 @@
                 </button>
               </div>
             </div>
-          </div>
 
-          <!-- PASO 4: Adjuntar Comprobante de Pago -->
-          <div class="rsvp-step-card">
-            <h3 class="step-title">
-              <span class="step-number">4</span> Enviar Comprobante de Pago
-            </h3>
-            <p class="step-desc">
-              Una vez realizada la transferencia, adjuntá aquí la captura o foto del comprobante para confirmar tu asistencia:
-              <br>
-              <span id="receiptRequiredNotice" style="display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: #9E2A2B; font-weight: 700; font-size: 0.82rem; background: #FFF0F0; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #FFCDD2;">
-                <i class="fas fa-exclamation-circle"></i> Adjuntar el comprobante es obligatorio para confirmar
-              </span>
-            </p>
+            <div style="margin-top: 20px; padding-top: 18px; border-top: 1px dashed var(--color-border);">
+              <p class="step-desc" style="margin-bottom: 12px;">
+                <span id="receiptRequiredNotice" style="display: inline-flex; align-items: center; gap: 6px; color: #9E2A2B; font-weight: 700; font-size: 0.82rem; background: #FFF0F0; padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid #FFCDD2;">
+                  <i class="fas fa-exclamation-circle"></i> Adjuntar el comprobante es obligatorio para confirmar
+                </span>
+              </p>
 
-            <div class="upload-dropzone" id="uploadDropzone">
-              <input type="file" id="receiptFileInput" accept="image/jpeg,image/png,image/webp">
+              <div class="upload-dropzone" id="uploadDropzone">
+                <input type="file" id="receiptFileInput" accept="image/jpeg,image/png,image/webp">
 
-              <div id="uploadPromptContainer">
-                <i class="fas fa-cloud-upload-alt upload-icon"></i>
-                <div class="upload-prompt">Elegí la foto del comprobante o arrastrala acá</div>
-                <div class="upload-subprompt">Formatos admitidos: JPG, PNG, WEBP (Captura de pantalla)</div>
+                <div id="uploadPromptContainer">
+                  <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                  <div class="upload-prompt">Elegí la foto del comprobante o arrastrala acá</div>
+                  <div class="upload-subprompt">Formatos admitidos: JPG, PNG, WEBP (Captura de pantalla)</div>
+                </div>
+
+                <div class="receipt-preview-container" id="receiptPreviewContainer">
+                  <img id="receiptPreviewImg" class="receipt-preview-img" src="" alt="Comprobante">
+                  <button type="button" class="btn-remove-receipt" onclick="removeReceipt()" title="Eliminar foto">
+                    <i class="fas fa-times"></i>
+                  </button>
+                  <div id="receiptFileName" style="font-size: 0.75rem; color: #FFF; background: rgba(0,0,0,0.7); padding: 4px 8px; text-align: left;"></div>
+                </div>
               </div>
 
-              <div class="receipt-preview-container" id="receiptPreviewContainer">
-                <img id="receiptPreviewImg" class="receipt-preview-img" src="" alt="Comprobante">
-                <button type="button" class="btn-remove-receipt" onclick="removeReceipt()" title="Eliminar foto">
-                  <i class="fas fa-times"></i>
-                </button>
-                <div id="receiptFileName" style="font-size: 0.75rem; color: #FFF; background: rgba(0,0,0,0.7); padding: 4px 8px; text-align: left;"></div>
+              <div class="form-group" style="margin-top: 18px; margin-bottom: 0;">
+                <label class="form-label" for="wishesNotes">Dedicatoria o mensaje para los novios (Opcional)</label>
+                <textarea id="wishesNotes" class="form-control" placeholder="Dejales un mensaje de bendición y cariño a Flor y Max..."></textarea>
               </div>
-            </div>
-
-            <div class="form-group" style="margin-top: 18px; margin-bottom: 0;">
-              <label class="form-label" for="wishesNotes">Dedicatoria o mensaje para los novios (Opcional)</label>
-              <textarea id="wishesNotes" class="form-control" placeholder="Dejales un mensaje de bendición y cariño a Flor y Max..."></textarea>
             </div>
           </div>
 
-          <!-- PASO 5: Selección Obligatoria de Destinatario de WhatsApp -->
+          <!-- PASO 4: Selección Obligatoria de Destinatario de WhatsApp -->
           <div class="rsvp-step-card" style="border: 2px solid #25D366; background: #F8FDF9;">
             <h3 class="step-title" style="color: #1E7E34; font-size: 1.25rem;">
-              <span class="step-number" style="background: #25D366;">5</span> Enviar Confirmación por WhatsApp
+              <span class="step-number" style="background: #25D366;">4</span> Enviar Confirmación por WhatsApp
             </h3>
             <p class="step-desc" style="margin-bottom: 12px; color: #2E5A36;">
               Al confirmar se abrirá <strong>automáticamente tu WhatsApp</strong> con el mensaje listo para enviar a:
