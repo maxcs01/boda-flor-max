@@ -32,7 +32,7 @@ const WEDDING_CONFIG = {
   
   // Datos de la Tarjeta y Pago
   // Precio base: $30.000 hasta el 15 de diciembre de 2026. A partir del 16 de diciembre de 2026: $40.000.
-  ticketPriceBase: 30000,
+  ticketPriceBase: 40000,
   ticketPriceUpdated: 40000,
   priceIncreaseDateISO: "2026-12-16T00:00:00-03:00",
   getTicketPrice: function() {

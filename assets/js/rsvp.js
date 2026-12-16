@@ -233,7 +233,7 @@ function updateCalculations() {
 
   const pricePerTicket = (window.WEDDING_CONFIG && typeof window.WEDDING_CONFIG.getTicketPrice === 'function')
     ? window.WEDDING_CONFIG.getTicketPrice()
-    : ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 30000);
+    : ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 40000);
   const totalAmount = adults * pricePerTicket;
 
   // Actualizar elementos en el DOM
@@ -253,24 +253,7 @@ function updateCalculations() {
   if (countChildrenEl) countChildrenEl.innerText = childrenUnder3;
 
   if (priceNoticeEl) {
-    const isPostIncrease = pricePerTicket >= 40000;
-    if (isPostIncrease) {
-      priceNoticeEl.style.borderLeftColor = "#2E7D32";
-      priceNoticeEl.style.background = "#E8F5E9";
-      priceNoticeEl.style.borderColor = "#C8E6C9";
-      priceNoticeEl.style.color = "#1B5E20";
-      priceNoticeEl.innerHTML = `
-        <i class="fas fa-check-circle" style="color: #2E7D32; margin-right: 4px;"></i>
-        <strong>Valor vigente de la tarjeta:</strong> $40.000 por persona.<br>
-        <span style="font-size: 0.8rem; color: #2E7D32;">Fecha límite para realizar el pago: <strong>28 de enero</strong>.</span>
-      `;
-    } else {
-      priceNoticeEl.innerHTML = `
-        <i class="fas fa-info-circle" style="color: #D97706; margin-right: 4px;"></i>
-        <strong>Valor actual de la tarjeta:</strong> $30.000 por persona (hasta el 15 de diciembre).<br>
-        <span style="font-size: 0.8rem; color: #784F0E;">A partir del <strong>16 de diciembre</strong> la tarjeta pasará a <strong>$40.000</strong>. Fecha límite para abonar: <strong>28 de enero</strong>.</span>
-      `;
-    }
+    priceNoticeEl.remove();
   }
   
   const formattedTotal = `$${formatNumber(totalAmount)}`;
@@ -485,7 +468,7 @@ async function handleFormSubmit(e) {
     totalGuestsCount: calc.totalGuests,
     adultsCount: calc.adults,
     childrenCount: calc.childrenUnder3,
-    ticketPrice: (window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 30000,
+    ticketPrice: (window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 40000,
     totalAmount: calc.totalAmount,
     totalAmountFormatted: calc.formattedTotal,
     notes: notes,
@@ -587,7 +570,7 @@ function showSuccessScreen(data) {
   }
 
   const summaryGuestsList = document.getElementById('successGuestsList');
-  const unitPrice = data.ticketPrice || ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 30000);
+  const unitPrice = data.ticketPrice || ((window.WEDDING_CONFIG && window.WEDDING_CONFIG.ticketPricePerPerson) || 40000);
   if (summaryGuestsList) {
     summaryGuestsList.innerHTML = data.guests.map((g, i) => `
       <li style="margin-bottom: 6px;">
