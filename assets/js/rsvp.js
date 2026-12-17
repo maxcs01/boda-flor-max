@@ -603,24 +603,16 @@ function showSuccessScreen(data) {
     if (btnOpenPassLink) {
       btnOpenPassLink.href = finalPassUrl;
     }
-    const passObjForPng = {
-      id: data.passId,
-      passUrl: finalPassUrl,
-      qrPayload: qrContent,
-      titularName: data.responsibleName,
-      companions: data.guests.slice(1),
-      totalGuests: data.totalGuestsCount
-    };
     if (btnDownloadPng) {
-      btnDownloadPng.onclick = () => window.PassUtils.downloadPassCardPng(passObjForPng);
-    }
-    const btnSharePassImage = document.getElementById('btnSharePassImage');
-    if (btnSharePassImage) {
-      btnSharePassImage.onclick = () => {
-        const directBtn = document.getElementById('btnWhatsAppDirectAction');
-        const fallbackUrl = directBtn ? directBtn.href : '';
-        window.PassUtils.sharePassCardToCouple(passObjForPng, fallbackUrl);
+      const passObjForPng = {
+        id: data.passId,
+        passUrl: finalPassUrl,
+        qrPayload: qrContent,
+        titularName: data.responsibleName,
+        companions: data.guests.slice(1),
+        totalGuests: data.totalGuestsCount
       };
+      btnDownloadPng.onclick = () => window.PassUtils.downloadPassCardPng(passObjForPng);
     }
 
     // Si hay acompañantes con QR propio, mostrar lista para enviar a cada familiar
