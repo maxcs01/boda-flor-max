@@ -1,0 +1,7 @@
+[[edge_functions]]
+  path = "/pase.html"
+  function = "pase-og"
+
+[[edge_functions]]
+  path = "/og-qr.png"
+  function = "qr-preview"
