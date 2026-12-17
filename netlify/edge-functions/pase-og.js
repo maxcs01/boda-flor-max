@@ -71,7 +71,7 @@ export default async function handler(request, context) {
   );
   html = html.replace(
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:image" content="${escapeAttr(ogImage)}">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:width" content="800">\n  <meta property="og:image:height" content="420">`
+    `<meta property="og:image" content="${escapeAttr(ogImage)}">\n  <meta property="og:image:type" content="image/png">\n  <meta property="og:image:width" content="600">\n  <meta property="og:image:height" content="600">`
   );
 
   const headers = new Headers(response.headers);

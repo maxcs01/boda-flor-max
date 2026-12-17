@@ -1,59 +1,25 @@
 import qrcode from "https://esm.sh/qrcode-generator@1.4.4?target=deno";
+import jpeg from "https://esm.sh/jpeg-js@0.4.4?target=deno";
 
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwRP_zryXmQp94oXQrMG18mhSKceOX8lW_95jZhh9MTSjyXH9v1875t7RGWzvVfmaKc/exec";
 
-const FONT_5X7 = {
-  "A": [0x04,0x0A,0x11,0x11,0x1F,0x11,0x11],
-  "B": [0x1E,0x11,0x11,0x1E,0x11,0x11,0x1E],
-  "C": [0x0E,0x11,0x10,0x10,0x10,0x11,0x0E],
-  "D": [0x1C,0x12,0x11,0x11,0x11,0x12,0x1C],
-  "E": [0x1F,0x10,0x10,0x1E,0x10,0x10,0x1F],
-  "F": [0x1F,0x10,0x10,0x1E,0x10,0x10,0x10],
-  "G": [0x0E,0x11,0x10,0x17,0x11,0x11,0x0F],
-  "H": [0x11,0x11,0x11,0x1F,0x11,0x11,0x11],
-  "I": [0x0E,0x04,0x04,0x04,0x04,0x04,0x0E],
-  "J": [0x07,0x02,0x02,0x02,0x02,0x12,0x0C],
-  "K": [0x11,0x12,0x14,0x18,0x14,0x12,0x11],
-  "L": [0x10,0x10,0x10,0x10,0x10,0x10,0x1F],
-  "M": [0x11,0x1B,0x15,0x15,0x11,0x11,0x11],
-  "N": [0x11,0x19,0x15,0x13,0x11,0x11,0x11],
-  "O": [0x0E,0x11,0x11,0x11,0x11,0x11,0x0E],
-  "P": [0x1E,0x11,0x11,0x1E,0x10,0x10,0x10],
-  "Q": [0x0E,0x11,0x11,0x11,0x15,0x12,0x0D],
-  "R": [0x1E,0x11,0x11,0x1E,0x14,0x12,0x11],
-  "S": [0x0F,0x10,0x10,0x0E,0x01,0x01,0x1E],
-  "T": [0x1F,0x04,0x04,0x04,0x04,0x04,0x04],
-  "U": [0x11,0x11,0x11,0x11,0x11,0x11,0x0E],
-  "V": [0x11,0x11,0x11,0x11,0x11,0x0A,0x04],
-  "W": [0x11,0x11,0x11,0x15,0x15,0x1B,0x11],
-  "X": [0x11,0x11,0x0A,0x04,0x0A,0x11,0x11],
-  "Y": [0x11,0x11,0x0A,0x04,0x04,0x04,0x04],
-  "Z": [0x1F,0x01,0x02,0x04,0x08,0x10,0x1F],
-  "0": [0x0E,0x11,0x13,0x15,0x19,0x11,0x0E],
-  "1": [0x04,0x0C,0x04,0x04,0x04,0x04,0x0E],
-  "2": [0x0E,0x11,0x01,0x02,0x04,0x08,0x1F],
-  "3": [0x1F,0x02,0x04,0x02,0x01,0x11,0x0E],
-  "4": [0x02,0x06,0x0A,0x12,0x1F,0x02,0x02],
-  "5": [0x1F,0x10,0x1E,0x01,0x01,0x11,0x0E],
-  "6": [0x06,0x08,0x10,0x1E,0x11,0x11,0x0E],
-  "7": [0x1F,0x01,0x02,0x04,0x08,0x08,0x08],
-  "8": [0x0E,0x11,0x11,0x0E,0x11,0x11,0x0E],
-  "9": [0x0E,0x11,0x11,0x0F,0x01,0x02,0x0C],
-  "&": [0x0C,0x12,0x14,0x08,0x15,0x12,0x0D],
-  "-": [0x00,0x00,0x00,0x1F,0x00,0x00,0x00],
-  ".": [0x00,0x00,0x00,0x00,0x00,0x0C,0x0C],
-  ":": [0x00,0x0C,0x0C,0x00,0x0C,0x0C,0x00],
-  " ": [0x00,0x00,0x00,0x00,0x00,0x00,0x00]
-};
+let cachedLogo = null;
 
-function normalizeText(str) {
-  return String(str || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toUpperCase()
-    .replace(/[^A-Z0-9 &.\-:]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+async function getWeddingLogo(origin) {
+  if (cachedLogo) return cachedLogo;
+  try {
+    const res = await fetch(`${origin}/assets/images/monograma-flor-y-max.jpg`);
+    if (!res.ok) return null;
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    const decoded = jpeg.decode(bytes, { useTArray: true });
+    if (decoded && decoded.data && decoded.width && decoded.height) {
+      cachedLogo = decoded;
+      return cachedLogo;
+    }
+  } catch (_e) {
+    return null;
+  }
+  return null;
 }
 
 function setPixel(buf, W, H, x, y, r, g, b) {
@@ -84,25 +50,47 @@ function strokeRect(buf, W, H, x, y, w, h, t, rgb) {
   fillRect(buf, W, H, x + w - t, y, t, h, rgb);
 }
 
-function drawTextCentered(buf, W, H, text, cx, y, scale, rgb) {
-  const clean = normalizeText(text);
-  if (!clean) return;
-  const charW = 5 * scale;
-  const gap = 1 * scale;
-  const totalW = clean.length * charW + Math.max(0, clean.length - 1) * gap;
-  let startX = Math.round(cx - totalW / 2);
-
-  for (let i = 0; i < clean.length; i++) {
-    const glyph = FONT_5X7[clean[i]] || FONT_5X7[" "];
-    for (let row = 0; row < 7; row++) {
-      const bits = glyph[row];
-      for (let col = 0; col < 5; col++) {
-        if ((bits >> (4 - col)) & 1) {
-          fillRect(buf, W, H, startX + col * scale, y + row * scale, scale, scale, rgb);
-        }
+function fillCircle(buf, W, H, cx, cy, r, rgb) {
+  const r2 = r * r;
+  const x0 = Math.max(0, Math.floor(cx - r));
+  const x1 = Math.min(W - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r));
+  const y1 = Math.min(H - 1, Math.ceil(cy + r));
+  for (let py = y0; py <= y1; py++) {
+    const dy = py - cy;
+    for (let px = x0; px <= x1; px++) {
+      const dx = px - cx;
+      if (dx * dx + dy * dy <= r2) {
+        setPixel(buf, W, H, px, py, rgb[0], rgb[1], rgb[2]);
       }
     }
-    startX += charW + gap;
+  }
+}
+
+function drawCircularLogo(buf, W, H, logo, cx, cy, r) {
+  const r2 = r * r;
+  const x0 = Math.max(0, Math.floor(cx - r));
+  const x1 = Math.min(W - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r));
+  const y1 = Math.min(H - 1, Math.ceil(cy + r));
+  const diam = r * 2;
+  const srcSize = Math.min(logo.width, logo.height);
+  const srcOffX = Math.floor((logo.width - srcSize) / 2);
+  const srcOffY = Math.floor((logo.height - srcSize) / 2);
+
+  for (let py = y0; py <= y1; py++) {
+    const dy = py - cy;
+    for (let px = x0; px <= x1; px++) {
+      const dx = px - cx;
+      if (dx * dx + dy * dy <= r2) {
+        const u = (px - (cx - r)) / diam;
+        const v = (py - (cy - r)) / diam;
+        const sx = Math.min(logo.width - 1, Math.max(0, srcOffX + Math.floor(u * srcSize)));
+        const sy = Math.min(logo.height - 1, Math.max(0, srcOffY + Math.floor(v * srcSize)));
+        const si = (sy * logo.width + sx) * 4;
+        setPixel(buf, W, H, px, py, logo.data[si], logo.data[si + 1], logo.data[si + 2]);
+      }
+    }
   }
 }
 
@@ -156,8 +144,8 @@ async function encodePng(rgba, W, H) {
   const ihdrView = new DataView(ihdr.buffer);
   ihdrView.setUint32(0, W, false);
   ihdrView.setUint32(4, H, false);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // RGBA
+  ihdr[8] = 8;
+  ihdr[9] = 6;
   ihdr[10] = 0;
   ihdr[11] = 0;
   ihdr[12] = 0;
@@ -196,26 +184,25 @@ async function fetchPassFallback(passId) {
 export default async function handler(request) {
   const url = new URL(request.url);
   const passId = (url.searchParams.get("id") || "FM-BODA").trim().toUpperCase();
-  let guestName = (url.searchParams.get("name") || "").trim();
   let qrPayload = (url.searchParams.get("qr") || "").trim();
 
-  if (!guestName && passId !== "FM-BODA") {
+  if (!qrPayload && passId !== "FM-BODA") {
     const pass = await fetchPassFallback(passId);
-    if (pass) {
-      guestName = pass.titularName || "";
-      qrPayload = qrPayload || pass.qrPayload || passId;
+    if (pass && pass.qrPayload) {
+      qrPayload = pass.qrPayload;
     }
   }
   if (!qrPayload) qrPayload = passId;
 
-  const W = 800;
-  const H = 420;
+  const logo = await getWeddingLogo(url.origin);
+
+  const W = 600;
+  const H = 600;
   const buf = new Uint8Array(W * H * 4);
 
   const CREAM = [250, 248, 245];
   const GOLD = [197, 160, 89];
   const GOLD_LIGHT = [234, 216, 177];
-  const OLIVE = [75, 88, 66];
   const DARK = [43, 47, 44];
   const WHITE = [255, 255, 255];
 
@@ -224,55 +211,23 @@ export default async function handler(request) {
   strokeRect(buf, W, H, 12, 12, W - 24, H - 24, 4, GOLD);
   strokeRect(buf, W, H, 20, 20, W - 40, H - 40, 2, GOLD_LIGHT);
 
-  // Panel izquierdo verde oliva
-  const leftX = 32;
-  const leftY = 32;
-  const leftW = 396;
-  const leftH = H - 64;
-  fillRect(buf, W, H, leftX, leftY, leftW, leftH, OLIVE);
-  strokeRect(buf, W, H, leftX + 8, leftY + 8, leftW - 16, leftH - 16, 1, GOLD);
+  // Caja blanca central del QR
+  const qrBoxSize = 516;
+  const qrBoxX = Math.round((W - qrBoxSize) / 2);
+  const qrBoxY = Math.round((H - qrBoxSize) / 2);
+  fillRect(buf, W, H, qrBoxX, qrBoxY, qrBoxSize, qrBoxSize, WHITE);
 
-  const leftCx = leftX + leftW / 2;
-  drawTextCentered(buf, W, H, "PASE OFICIAL DE BODA", leftCx, 62, 2, GOLD_LIGHT);
-  fillRect(buf, W, H, leftCx - 70, 88, 140, 2, GOLD);
-
-  drawTextCentered(buf, W, H, "FLOR & MAX", leftCx, 114, 5, WHITE);
-  drawTextCentered(buf, W, H, "21 . 03 . 2027  -  15:00 HS", leftCx, 168, 2, GOLD_LIGHT);
-
-  // Nombre del invitado
-  if (guestName) {
-    const cleanGuest = normalizeText(guestName).slice(0, 22);
-    drawTextCentered(buf, W, H, "INVITADO:", leftCx, 214, 2, GOLD_LIGHT);
-    drawTextCentered(buf, W, H, cleanGuest, leftCx, 238, cleanGuest.length > 16 ? 2 : 3, WHITE);
-  } else {
-    drawTextCentered(buf, W, H, "CLUB DE CAMPO", leftCx, 218, 2, WHITE);
-    drawTextCentered(buf, W, H, "MARIA ANTONIA", leftCx, 242, 2, WHITE);
-  }
-
-  // Píldora dorada con el código del pase
-  fillRect(buf, W, H, leftCx - 110, 290, 220, 40, CREAM);
-  strokeRect(buf, W, H, leftCx - 110, 290, 220, 40, 2, GOLD);
-  drawTextCentered(buf, W, H, passId, leftCx, 300, 3, OLIVE);
-
-  drawTextCentered(buf, W, H, "ROSARIO - SANTA FE", leftCx, 352, 2, GOLD_LIGHT);
-
-  // Caja derecha blanca con QR
-  const qrCardSize = 326;
-  const qrCardX = 446;
-  const qrCardY = Math.round((H - qrCardSize) / 2);
-  fillRect(buf, W, H, qrCardX, qrCardY, qrCardSize, qrCardSize, WHITE);
-  strokeRect(buf, W, H, qrCardX, qrCardY, qrCardSize, qrCardSize, 3, GOLD);
-
+  // QR con alta corrección de errores (H)
   const qr = qrcode(0, "H");
   qr.addData(qrPayload);
   qr.make();
   const modules = qr.getModuleCount();
-  const innerPad = 22;
-  const usable = qrCardSize - innerPad * 2;
+  const innerPad = 24;
+  const usable = qrBoxSize - innerPad * 2;
   const cell = Math.floor(usable / modules);
   const qrDrawSize = cell * modules;
-  const qrOriginX = qrCardX + Math.floor((qrCardSize - qrDrawSize) / 2);
-  const qrOriginY = qrCardY + Math.floor((qrCardSize - qrDrawSize) / 2);
+  const qrOriginX = qrBoxX + Math.floor((qrBoxSize - qrDrawSize) / 2);
+  const qrOriginY = qrBoxY + Math.floor((qrBoxSize - qrDrawSize) / 2);
 
   for (let r = 0; r < modules; r++) {
     for (let c = 0; c < modules; c++) {
@@ -282,14 +237,17 @@ export default async function handler(request) {
     }
   }
 
-  // Sello central dorado "F&M" dentro del QR (con corrección H sigue 100% escaneable)
-  const sealSize = 52;
-  const sealX = qrCardX + Math.floor((qrCardSize - sealSize) / 2);
-  const sealY = qrCardY + Math.floor((qrCardSize - sealSize) / 2);
-  fillRect(buf, W, H, sealX - 4, sealY - 4, sealSize + 8, sealSize + 8, WHITE);
-  fillRect(buf, W, H, sealX, sealY, sealSize, sealSize, OLIVE);
-  strokeRect(buf, W, H, sealX, sealY, sealSize, sealSize, 2, GOLD);
-  drawTextCentered(buf, W, H, "F&M", sealX + sealSize / 2, sealY + 19, 2, GOLD_LIGHT);
+  // Logo oficial del casamento no centro do QR
+  const cx = Math.floor(W / 2);
+  const cy = Math.floor(H / 2);
+  const logoR = 50;
+  fillCircle(buf, W, H, cx, cy, logoR + 7, WHITE);
+  fillCircle(buf, W, H, cx, cy, logoR + 3, GOLD);
+  if (logo) {
+    drawCircularLogo(buf, W, H, logo, cx, cy, logoR);
+  } else {
+    fillCircle(buf, W, H, cx, cy, logoR, CREAM);
+  }
 
   const png = await encodePng(buf, W, H);
   return new Response(png, {
